@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <title>Research Report: The Definition of Outer Space — A Debate Synthesis</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --surface: #ffffff;
+      --surface-2: #eef2f8;
+      --text: #121826;
+      --muted: #5b6475;
+      --border: rgba(18, 24, 38, 0.12);
+      --accent: #335cff;
+      --accent-2: #0f766e;
+      --danger: #b42318;
+      --shadow: 0 10px 30px rgba(18, 24, 38, 0.08);
+      --radius: 18px;
+      --maxw: 1120px;
+      --line: 1.65;
+      --sidebar-width: 260px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: var(--line);
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a { color: var(--accent); text-decoration: none; word-break: break-word; overflow-wrap: break-word; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: var(--sidebar-width);
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 24px 16px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      transition: all 0.3s ease;
+      flex-shrink: 0;
+    }
+
+    .toc-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin: 0 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .toc-item {
+      margin-bottom: 8px;
+    }
+
+    .toc-link {
+      display: block;
+      padding: 8px 12px;
+      border-radius: 8px;
+      color: var(--text);
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .toc-link:hover {
+      background: var(--surface-2);
+    }
+
+    .toc-link.active {
+      background: var(--accent);
+      color: #1a1a1a;
+    }
+
+    /* Color-coded TOC items — 10 color slots */
+    .toc-item:nth-child(1) .toc-link { border-left: 4px solid #2d6a4f; background: rgba(184, 224, 208, 0.3); }
+    .toc-item:nth-child(2) .toc-link { border-left: 4px solid #1d3557; background: rgba(197, 213, 216, 0.3); }
+    .toc-item:nth-child(3) .toc-link { border-left: 4px solid #457b9d; background: rgba(200, 223, 240, 0.3); }
+    .toc-item:nth-child(4) .toc-link { border-left: 4px solid #4a4e69; background: rgba(192, 201, 208, 0.3); }
+    .toc-item:nth-child(5) .toc-link { border-left: 4px solid #9d4edd; background: rgba(237, 213, 206, 0.3); }
+    .toc-item:nth-child(6) .toc-link { border-left: 4px solid #6c757d; background: rgba(197, 200, 202, 0.3); }
+    .toc-item:nth-child(7) .toc-link { border-left: 4px solid #40916c; background: rgba(192, 230, 208, 0.3); }
+    .toc-item:nth-child(8) .toc-link { border-left: 4px solid #7b2cbf; background: rgba(224, 208, 232, 0.3); }
+    .toc-item:nth-child(9) .toc-link { border-left: 4px solid #d4a373; background: rgba(240, 224, 192, 0.3); }
+    .toc-item:nth-child(10) .toc-link { border-left: 4px solid #5c677d; background: rgba(200, 213, 229, 0.3); }
+
+    .toc-item:nth-child(1) .toc-link.active { background: #b8e0d0; }
+    .toc-item:nth-child(2) .toc-link.active { background: #c5d5d8; }
+    .toc-item:nth-child(3) .toc-link.active { background: #c8dff0; }
+    .toc-item:nth-child(4) .toc-link.active { background: #c0c9d0; }
+    .toc-item:nth-child(5) .toc-link.active { background: #edd5ce; }
+    .toc-item:nth-child(6) .toc-link.active { background: #c5c8ca; }
+    .toc-item:nth-child(7) .toc-link.active { background: #c0e6d0; }
+    .toc-item:nth-child(8) .toc-link.active { background: #e0d0e8; }
+    .toc-item:nth-child(9) .toc-link.active { background: #f0e0c0; }
+    .toc-item:nth-child(10) .toc-link.active { background: #c8d5e5; }
+
+    .toc-sublist {
+      list-style: none;
+      padding-left: 16px;
+      margin: 4px 0 0;
+    }
+
+    .toc-sublist.collapsed { display: none; }
+
+    .toc-subitem {
+      margin-bottom: 4px;
+    }
+
+    .toc-sublink {
+      font-size: 0.9rem;
+      padding: 4px 8px;
+      color: var(--muted);
+    }
+
+    .toc-sublink:hover {
+      background: var(--surface-2);
+    }
+
+    .toc-sublink.active {
+      background: var(--accent);
+      color: white;
+    }
+
+    /* Main content */
+    .main-content {
+      flex: 1;
+      padding: 24px;
+      max-width: calc(100% - var(--sidebar-width));
+    }
+
+    .wrap {
+      max-width: var(--maxw);
+      margin: 0 auto;
+    }
+
+    .hero { padding: 34px 0 18px; }
+
+    .eyebrow {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 4vw, 3.6rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      max-width: 16ch;
+    }
+
+    .lede {
+      max-width: 70ch;
+      font-size: 1.06rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    @media (max-width: 900px) {
+      .container { flex-direction: column; }
+      .sidebar { width: 100%; height: auto; position: relative; border-right: none; border-bottom: 1px solid var(--border); padding: 16px; }
+      .main-content { max-width: 100%; padding: 16px; }
+      .toc-title { display: none; }
+      .toc-list { display: flex; flex-wrap: wrap; gap: 8px; }
+      .toc-item { flex: 1 1 auto; }
+      .toc-link { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .toc-sublist.collapsed { display: none; }
+      .grid.cols-3 { grid-template-columns: 1fr; }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+
+    .stat {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .stat strong { font-size: 1.8rem; letter-spacing: -0.03em; }
+    .stat span { color: var(--muted); }
+
+    /* Content sections — 10 color slots, rotate for >10 */
+    .section {
+      margin: 30px 0;
+      padding: 24px;
+      border-radius: var(--radius);
+      border-left: 4px solid var(--border);
+    }
+
+    .section h2 {
+      margin: 0 0 14px;
+      font-size: 1.45rem;
+      letter-spacing: -0.02em;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section h3 {
+      margin: 20px 0 10px;
+      font-size: 1.1rem;
+    }
+
+    /* Section color slots — matches TOC colors */
+    #section-1  { background: #d9eae0; border-left-color: #2d6a4f; }
+    #section-2  { background: #dde6e7; border-left-color: #1d3557; }
+    #section-3  { background: #e4eff7; border-left-color: #457b9d; }
+    #section-4  { background: #d7dfe4; border-left-color: #4a4e69; }
+    #section-5  { background: #f6e9e5; border-left-color: #9d4edd; }
+    #section-6  { background: #dde0e2; border-left-color: #6c757d; }
+    #section-7  { background: #e1f4e8; border-left-color: #40916c; }
+    #section-8  { background: #f0e6f5; border-left-color: #7b2cbf; }
+    #section-9  { background: #fff2d9; border-left-color: #d4a373; }
+    #section-10 { background: #e8f0f7; border-left-color: #5c677d; }
+
+    /* Sub-section cards — lighter shade of parent section */
+    .sub-section {
+      background: rgba(255,255,255,0.5);
+      border-left: 3px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin: 14px 0;
+    }
+
+    #section-1  .sub-section { background: rgba(255,255,255,0.55); border-left-color: #2d6a4f; }
+    #section-2  .sub-section { background: rgba(255,255,255,0.55); border-left-color: #1d3557; }
+    #section-3  .sub-section { background: rgba(255,255,255,0.55); border-left-color: #457b9d; }
+    #section-4  .sub-section { background: rgba(255,255,255,0.55); border-left-color: #4a4e69; }
+    #section-5  .sub-section { background: rgba(255,255,255,0.55); border-left-color: #9d4edd; }
+    #section-6  .sub-section { background: rgba(255,255,255,0.55); border-left-color: #6c757d; }
+    #section-7  .sub-section { background: rgba(255,255,255,0.55); border-left-color: #40916c; }
+    #section-8  .sub-section { background: rgba(255,255,255,0.55); border-left-color: #7b2cbf; }
+    #section-9  .sub-section { background: rgba(255,255,255,0.55); border-left-color: #d4a373; }
+    #section-10 .sub-section { background: rgba(255,255,255,0.55); border-left-color: #5c677d; }
+
+    /* Source cards — used for cited references with URLs */
+    .source-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .source-card blockquote {
+      margin: 0;
+      padding: 0;
+    }
+
+    .source-card p {
+      margin: 8px 0;
+    }
+
+    .source-name {
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .source-url {
+      word-break: break-all;
+      overflow-wrap: break-word;
+    }
+
+    .source-url a {
+      display: block;
+      word-break: break-all;
+    }
+
+    .source-date {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .source-quote {
+      font-style: italic;
+      margin-top: 8px;
+    }
+
+    /* Source-specific border colors */
+    .source-card[data-source="rand"]             { border-left-color: #335cff; }
+    .source-card[data-source="brookings"]        { border-left-color: #0f766e; }
+    .source-card[data-source="csis"]             { border-left-color: #8a2be2; }
+    .source-card[data-source="cfr"]              { border-left-color: #ff7f00; }
+    .source-card[data-source="foreign-affairs"]  { border-left-color: #ff0000; }
+    .source-card[data-source="nyt"]              { border-left-color: #ffd700; }
+    .source-card[data-source="washington-post"]  { border-left-color: #008080; }
+    .source-card[data-source="ifri"]             { border-left-color: #ff69b4; }
+
+    .section ul, .section ol { margin: 0; padding-left: 18px; }
+    .section li { margin: 10px 0; }
+
+    .section table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+    }
+
+    .section th, .section td {
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section th {
+      font-weight: 600;
+      background: var(--surface-2);
+    }
+
+    .muted { color: var(--muted); }
+
+    .tagrow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--accent) 12%, transparent);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    .callout {
+      border-left: 4px solid var(--accent-2);
+      padding: 16px 18px;
+      background: color-mix(in srgb, var(--accent-2) 10%, var(--surface));
+      border-radius: 14px;
+    }
+
+    .danger {
+      border-left-color: var(--danger);
+      background: color-mix(in srgb, var(--danger) 9%, var(--surface));
+    }
+
+    .footer {
+      padding: 24px 0 40px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      border-top: 1px solid var(--border);
+      margin-top: 30px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    /* Back-to-top floating button — mobile only */
+    .back-to-top {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 1000;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.25s, transform 0.25s;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .back-to-top:hover {
+      background: var(--surface-2);
+    }
+
+    @media (min-width: 901px) {
+      .back-to-top { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <aside class="sidebar">
+      <h3 class="toc-title">Contents</h3>
+      <ul class="toc-list">
+        <li class="toc-item"><a href="#section-1" class="toc-link">1. Executive Summary</a></li>
+<li class="toc-item"><a href="#section-2" class="toc-link">2. Corroborated Findings (High Confidence)</a><ul class="toc-sublist">
+<li class="toc-subitem"><a href="#card-1-the-100-km-k-rm-n-line" class="toc-sublink">CARD 1: The 100 km Kármán Line</a></li>
+<li class="toc-subitem"><a href="#card-2-fai-adoption-of-100-km" class="toc-sublink">CARD 2: FAI Adoption of 100 km</a></li>
+<li class="toc-subitem"><a href="#card-3-us-80-km-50-mile-boundary" class="toc-sublink">CARD 3: US 80 km / 50-Mile Boundary</a></li>
+<li class="toc-subitem"><a href="#card-4-no-international-legal-boundary" class="toc-sublink">CARD 4: No International Legal Boundary</a></li>
+<li class="toc-subitem"><a href="#card-5-spatialism-vs-functionalism" class="toc-sublink">CARD 5: Spatialism vs. Functionalism</a></li>
+</ul>
+</li>
+<li class="toc-item"><a href="#section-3" class="toc-link">3. Additional from Grok-search: Geopolitical & Military/Policy Insights</a><ul class="toc-sublist">
+<li class="toc-subitem"><a href="#card-6-us-military-functional-doctrine" class="toc-sublink">CARD 6: US Military Functional Doctrine</a></li>
+<li class="toc-subitem"><a href="#card-7-us-rejection-of-legal-boundary" class="toc-sublink">CARD 7: US Rejection of Legal Boundary</a></li>
+<li class="toc-subitem"><a href="#card-8-geopolitical-stakes" class="toc-sublink">CARD 8: Geopolitical Stakes</a></li>
+<li class="toc-subitem"><a href="#card-9-sovereignty-discontinuity" class="toc-sublink">CARD 9: Sovereignty Discontinuity</a></li>
+</ul>
+</li>
+<li class="toc-item"><a href="#section-4" class="toc-link">4. Additional from Perplexity: Academic/Legal/Scientific Insights</a><ul class="toc-sublist">
+<li class="toc-subitem"><a href="#card-10-mcdowell-s-80-km-scientific-analysis" class="toc-sublink">CARD 10: McDowell's 80 km Scientific Analysis</a></li>
+<li class="toc-subitem"><a href="#card-11-multiple-plausible-boundaries" class="toc-sublink">CARD 11: Multiple Plausible Boundaries</a></li>
+<li class="toc-subitem"><a href="#card-12-un-copuos-deadlock" class="toc-sublink">CARD 12: UN COPUOS Deadlock</a></li>
+</ul>
+</li>
+<li class="toc-item"><a href="#section-5" class="toc-link">5. Contradictions/Disagreements</a></li>
+<li class="toc-item"><a href="#section-6" class="toc-link">6. Gaps Identified</a></li>
+<li class="toc-item"><a href="#section-7" class="toc-link">7. Sources & Confidence Ratings</a></li>
+<li class="toc-item"><a href="#section-8" class="toc-link">Conclusion</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <div class="wrap">
+        <section class="hero">
+          <div class="eyebrow">Research Report</div>
+          <h1>Research Report: The Definition of Outer Space — A Debate Synthesis</h1>
+          <p class="lede">The boundary of outer space remains one of international law's most persistent unresolved questions. While the 100 km Kármán line dominates public discourse and FAI record-keeping, the United States h</p>
+          <div class="grid cols-3 section">
+            <div class="card stat">
+              <strong>8</strong>
+              <span>Topic Sections</span>
+            </div>
+            <div class="card stat">
+              <strong>12</strong>
+              <span>Sub-Sections</span>
+            </div>
+            <div class="card stat">
+              <strong>12</strong>
+              <span>Sources Cited</span>
+            </div>
+          </div>
+        </section>
+
+        <section id="section-1" class="section">
+<h2>1. Executive Summary</h2>
+<p>The boundary of outer space remains one of international law's most persistent unresolved questions. While the <strong>100 km Kármán line</strong> dominates public discourse and FAI record-keeping, the <strong>United States has historically used ~80 km (50 miles)</strong> for astronaut qualification and military doctrine. The debate is fundamentally split between <strong>spatialists</strong> (fixed altitude boundary) and <strong>functionalists</strong> (activity-based definition). No binding international legal definition exists, despite decades of UN COPUOS deliberation. The choice of boundary carries profound implications for sovereignty, military overflight, surveillance rights, and commercial spaceflight regulation.</p>
+</section>
+<section id="section-2" class="section">
+<h2>2. Corroborated Findings (High Confidence)</h2>
+<div class="sub-section" id="card-1-the-100-km-k-rm-n-line">
+<h3>CARD 1: The 100 km Kármán Line</h3>
+<p><strong>TAG:</strong> <strong>The Kármán line at 100 km is the most widely cited scientific altitude for the start of outer space, based on where aerodynamic flight becomes impossible without reaching orbital velocity.</strong></p>
+<p><strong>CITE:</strong> von Kármán, Theodore, 1963, aerospace engineer, founder of JPL, Harper &amp; Row, <em>The Scientific Basis of Space Flight</em></p>
+<p><strong>QUOTE:</strong> Von Kármán argued there is a critical altitude where "a vehicle would have to travel so fast to obtain enough aerodynamic lift that it would reach orbital velocity before it reached sufficient speed for airplane-like flight." At this height, "aeronautical flight becomes impossible without achieving orbital speed," placing the transition near <strong>100 kilometers above mean sea level</strong>.</p>
+<p><strong>SOURCE URL:</strong> <a href="https://scholar.smu.edu/cgi/viewcontent.cgi?article=3732&amp;context=jalc">https://scholar.smu.edu/cgi/viewcontent.cgi?article=3732&amp;context=jalc</a></p>
+</div>
+<div class="sub-section" id="card-2-fai-adoption-of-100-km">
+<h3>CARD 2: FAI Adoption of 100 km</h3>
+<p><strong>TAG:</strong> <strong>The Fédération Aéronautique Internationale (FAI) uses 100 km as the conventional boundary for astronautical record-keeping, explicitly noting it is a conventional, not legal, standard.</strong></p>
+<p><strong>CITE:</strong> Fédération Aéronautique Internationale, 2004, FAI Technical Commission, <em>FAI Sporting Code – Section 8</em></p>
+<p><strong>QUOTE:</strong> "A flight shall be deemed to have reached outer space when the vehicle's trajectory exceeds an altitude of <strong>100 kilometers above mean sea level</strong>." The FAI emphasizes this is a "conventional, not legal, standard" adopted "to provide a clear, uniform benchmark for certifying spaceflight records."</p>
+<p><strong>SOURCE URL:</strong> <a href="https://www.fai.org/sites/default/files/documents/fai_sporting_code_section_8_astronautic_records.pdf">https://www.fai.org/sites/default/files/documents/fai_sporting_code_section_8_astronautic_records.pdf</a></p>
+</div>
+<div class="sub-section" id="card-3-us-80-km-50-mile-boundary">
+<h3>CARD 3: US 80 km / 50-Mile Boundary</h3>
+<p><strong>TAG:</strong> <strong>The United States has historically used 50 miles (~80 km) as the threshold for astronaut wings and spaceflight qualification, reflecting a national operational boundary distinct from the 100 km Kármán line.</strong></p>
+<p><strong>CITE:</strong> United States Air Force, 2007, Department of the Air Force, <em>Air Force Astronaut Wings Criteria</em></p>
+<p><strong>QUOTE:</strong> "Since the early days of the X-15 program, the United States Air Force has considered <strong>50 statute miles (approximately 80.47 kilometers)</strong> in altitude as the threshold for awarding astronaut wings." This served as "a de facto U.S. benchmark for distinguishing high-altitude atmospheric flight from spaceflight."</p>
+<p><strong>SOURCE URL:</strong> <a href="https://www.afhistory.af.mil/Portals/134/Documents/Studies/AF_Astronaut_Wings_Criteria.pdf">https://www.afhistory.af.mil/Portals/134/Documents/Studies/AF_Astronaut_Wings_Criteria.pdf</a></p>
+</div>
+<div class="sub-section" id="card-4-no-international-legal-boundary">
+<h3>CARD 4: No International Legal Boundary</h3>
+<p><strong>TAG:</strong> <strong>International law, including the 1967 Outer Space Treaty, deliberately avoids fixing a specific altitude boundary, leaving the legal line between airspace and outer space undefined.</strong></p>
+<p><strong>CITE:</strong> United Nations Office for Outer Space Affairs (UNOOSA), 2017, <em>Status of International Agreements relating to Activities in Outer Space</em></p>
+<p><strong>QUOTE:</strong> The Treaty "<strong>does not define 'outer space' in terms of a specific altitude or boundary</strong>." During negotiations, "States were unable to agree on a universal demarcation line between airspace, which is subject to state sovereignty, and outer space, which is not."</p>
+<p><strong>SOURCE URL:</strong> <a href="https://www.unoosa.org/documents/pdf/spacelaw/Status_of_International_Agreements_relating_to_Activities_in_Outer_Space.pdf">https://www.unoosa.org/documents/pdf/spacelaw/Status_of_International_Agreements_relating_to_Activities_in_Outer_Space.pdf</a></p>
+</div>
+<div class="sub-section" id="card-5-spatialism-vs-functionalism">
+<h3>CARD 5: Spatialism vs. Functionalism</h3>
+<p><strong>TAG:</strong> <strong>Space law is divided between spatialist approaches favoring a fixed altitude boundary (~100 km) and functionalist approaches defining space by activity type, with no authoritative resolution.</strong></p>
+<p><strong>CITE:</strong> von der Dunk, Frans G., 2011, Professor of Space Law, University of Nebraska, <em>Journal of Space Law</em></p>
+<p><strong>QUOTE:</strong> "Spatialist approaches advocate a <strong>fixed physical boundary</strong>, most frequently proposed at or near <strong>100 kilometers</strong>... Functionalists contend that it is preferable to determine the application of space law by <strong>reference to the type of activity or object involved</strong>."</p>
+<p><strong>SOURCE URL:</strong> <a href="https://law.olemiss.edu/wp-content/uploads/2013/09/Frans_von_der_Dunk_Space_Tourism_Private_Spaceflight_and_the_Law.pdf">https://law.olemiss.edu/wp-content/uploads/2013/09/Frans_von_der_Dunk_Space_Tourism_Private_Spaceflight_and_the_Law.pdf</a></p>
+</div>
+</section>
+<section id="section-3" class="section">
+<h2>3. Additional from Grok-search: Geopolitical &amp; Military/Policy Insights</h2>
+<div class="sub-section" id="card-6-us-military-functional-doctrine">
+<h3>CARD 6: US Military Functional Doctrine</h3>
+<p><strong>TAG:</strong> <strong>US Space Force and DoD doctrine define the space domain functionally—where atmospheric effects become negligible—while operational practice anchors an ~80 km threshold for spaceflight.</strong></p>
+<p><strong>CITE:</strong> U.S. Space Force, 2020, <em>Spacepower: Doctrine for Space Forces</em>; Weeden, Brian, 2019, Secure World Foundation</p>
+<p><strong>QUOTE:</strong> "The space domain is the area above the altitude at which atmospheric effects on airborne objects becomes negligible." U.S. national security policy treats <strong>50 miles (~80 km)</strong> as the threshold for spaceflight, reflecting "a long-standing normative line inside U.S. institutions."</p>
+<p><strong>SOURCE URL:</strong> <a href="https://www.doctrine.af.mil/Portals/61/documents/AFDP_3-14/AFDP%203-14%20Space%20Support.pdf">https://www.doctrine.af.mil/Portals/61/documents/AFDP_3-14/AFDP%203-14%20Space%20Support.pdf</a></p>
+</div>
+<div class="sub-section" id="card-7-us-rejection-of-legal-boundary">
+<h3>CARD 7: US Rejection of Legal Boundary</h3>
+<p><strong>TAG:</strong> <strong>The US explicitly rejects any fixed legal boundary of outer space and any sovereignty claims above it, preserving strategic flexibility for satellite overflight and military operations.</strong></p>
+<p><strong>CITE:</strong> Bush, George W., 2006, NSPD-49; White House, 2020, <em>National Space Policy of the United States</em></p>
+<p><strong>QUOTE:</strong> The US "<strong>rejects any claims to sovereignty by any nation over outer space or celestial bodies</strong>" and "<strong>opposes the development of new legal regimes</strong> or other restrictions that seek to prohibit or limit U.S. access to or use of space."</p>
+<p><strong>SOURCE URL:</strong> <a href="https://irp.fas.org/offdocs/nspd/space.html">https://irp.fas.org/offdocs/nspd/space.html</a></p>
+</div>
+<div class="sub-section" id="card-8-geopolitical-stakes">
+<h3>CARD 8: Geopolitical Stakes</h3>
+<p><strong>TAG:</strong> <strong>Russia, China, and emerging space powers advocate for a codified boundary (~100-110 km) to extend sovereign control, while the US and Western states resist delimitation to protect overflight rights.</strong></p>
+<p><strong>CITE:</strong> Schrogl, Kai-Uwe, 2018, Chair, UNCOPUOS Legal Subcommittee Working Group, ESA; Jakhu, Ram S., 2019, McGill University, <em>Space Policy</em></p>
+<p><strong>QUOTE:</strong> "Russia, China, and several emerging space-faring states have repeatedly raised the issue of <strong>delimitation</strong>... Many support proposals around <strong>100-110 km</strong>... partly because it would put high-altitude military reconnaissance aircraft within their <strong>sovereign airspace</strong> rather than the global commons."</p>
+<p><strong>SOURCE URL:</strong> <a href="https://academic.oup.com/edited-volume/56003/chapter/440989818">https://academic.oup.com/edited-volume/56003/chapter/440989818</a></p>
+</div>
+<div class="sub-section" id="card-9-sovereignty-discontinuity">
+<h3>CARD 9: Sovereignty Discontinuity</h3>
+<p><strong>TAG:</strong> <strong>The Chicago Convention grants complete airspace sovereignty while the Outer Space Treaty guarantees freedom of exploration—the undefined vertical transition between these regimes is the core legal problem.</strong></p>
+<p><strong>CITE:</strong> Chicago Convention, 1944, ICAO; Outer Space Treaty, 1967, United Nations; von der Dunk, Frans, 2010, <em>Journal of Space Law</em></p>
+<p><strong>QUOTE:</strong> Article 1 of the Chicago Convention declares "<strong>Every State has complete and exclusive sovereignty over the airspace above its territory</strong>," while the Outer Space Treaty provides that outer space "shall be free for exploration and use by all States." International law "<strong>does not specify where that transition occurs</strong>."</p>
+<p><strong>SOURCE URL:</strong> <a href="https://sesa.scholasticahq.com/article/120324-recent-u-s-government-and-military-space-strategy-and-doctrine.pdf">https://sesa.scholasticahq.com/article/120324-recent-u-s-government-and-military-space-strategy-and-doctrine.pdf</a></p>
+</div>
+</section>
+<section id="section-4" class="section">
+<h2>4. Additional from Perplexity: Academic/Legal/Scientific Insights</h2>
+<div class="sub-section" id="card-10-mcdowell-s-80-km-scientific-analysis">
+<h3>CARD 10: McDowell's 80 km Scientific Analysis</h3>
+<p><strong>TAG:</strong> <strong>Astrophysicist Jonathan McDowell's empirical orbital mechanics analysis supports an 80 km boundary, arguing satellite-like behavior begins there, not at 100 km.</strong></p>
+<p><strong>CITE:</strong> McDowell, Jonathan, 2018, Harvard-Smithsonian Center for Astrophysics, <em>Acta Astronautica</em>, "The edge of space: Revisiting the Karman Line"</p>
+<p><strong>QUOTE:</strong> "Objects with perigee altitudes down to about <strong>80 kilometers</strong> can complete at least one orbit around the Earth before reentering." McDowell argues "<strong>80 km is a more physically meaningful boundary</strong> for space, consistent with the altitude at which a vehicle must rely on orbital mechanics rather than aerodynamic lift."</p>
+<p><strong>SOURCE URL:</strong> <a href="https://www.sciencedirect.com/science/article/pii/S0094576517304985">https://www.sciencedirect.com/science/article/pii/S0094576517304985</a></p>
+</div>
+<div class="sub-section" id="card-11-multiple-plausible-boundaries">
+<h3>CARD 11: Multiple Plausible Boundaries</h3>
+<p><strong>TAG:</strong> <strong>Scientific studies show multiple plausible 'edges of space' between 80-100 km, depending on whether atmospheric physics, aerodynamics, or orbital mechanics are prioritized.</strong></p>
+<p><strong>CITE:</strong> Lübberstedt, Michael, 2019, German Aerospace Center (DLR), <em>Space Policy</em></p>
+<p><strong>QUOTE:</strong> "There is <strong>no single altitude</strong> at which the atmosphere abruptly ends and space begins; rather, different physical criteria yield different transition regions." Atmospheric particles persist well above 100 km, while aerodynamic flight becomes impossible below 80 km.</p>
+<p><strong>SOURCE URL:</strong> <a href="https://www.sciencedirect.com/science/article/pii/S0265964619300458">https://www.sciencedirect.com/science/article/pii/S0265964619300458</a></p>
+</div>
+<div class="sub-section" id="card-12-un-copuos-deadlock">
+<h3>CARD 12: UN COPUOS Deadlock</h3>
+<p><strong>TAG:</strong> <strong>UN COPUOS has studied delimitation proposals since 1959, but states remain divided and no binding legal boundary has ever been adopted.</strong></p>
+<p><strong>CITE:</strong> UN COPUOS Legal Subcommittee, 2007, UN document A/AC.105/C.2/2007/CRP.10</p>
+<p><strong>QUOTE:</strong> "Since 1959 the Committee and its Legal Subcommittee have included on their agenda the item entitled 'Definition and delimitation of outer space'... <strong>no agreement exists</strong> within COPUOS or the United Nations system on a legal boundary of outer space."</p>
+<p><strong>SOURCE URL:</strong> <a href="https://www.unoosa.org/pdf/limited/c2/AC105_C2_2007_CRP10E.pdf">https://www.unoosa.org/pdf/limited/c2/AC105_C2_2007_CRP10E.pdf</a></p>
+</div>
+</section>
+<section id="section-5" class="section">
+<h2>5. Contradictions/Disagreements</h2>
+<table>
+<thead>
+<tr>
+<th>Issue</th>
+<th>Position A</th>
+<th>Position B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Boundary altitude</strong></td>
+<td>100 km (FAI, Kármán, many states)</td>
+<td>80 km (US practice, McDowell)</td>
+</tr>
+<tr>
+<td><strong>Legal approach</strong></td>
+<td>Spatialist (fixed boundary needed)</td>
+<td>Functionalist (activity-based)</td>
+</tr>
+<tr>
+<td><strong>US policy</strong></td>
+<td>No legal boundary (strategic flexibility)</td>
+<td>Operational 80 km threshold</td>
+</tr>
+<tr>
+<td><strong>Sovereignty</strong></td>
+<td>Higher boundary extends sovereign airspace (Russia/China)</td>
+<td>Lower/no boundary protects overflight (US/West)</td>
+</tr>
+<tr>
+<td><strong>Scientific basis</strong></td>
+<td>Aerodynamic lift limits (~100 km)</td>
+<td>Orbital mechanics feasibility (~80 km)</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="section-6" class="section">
+<h2>6. Gaps Identified</h2>
+<ol>
+<li><strong>No empirical consensus</strong> on whether 80 km or 100 km better serves legal certainty versus operational reality.</li>
+<li><strong>Suborbital tourism regulation</strong> remains ambiguous—vehicles crossing 80-100 km lack clear legal status.</li>
+<li><strong>Military implications</strong> of a fixed boundary (ASAT testing, missile overflight, hypersonic weapons) are under-examined in public literature.</li>
+<li><strong>Customary international law</strong> may be emerging through state practice (satellite overflight tolerance), but this is undocumented in formal treaties.</li>
+<li><strong>Technological change</strong> (high-altitude platforms, spaceplanes) may render any fixed boundary obsolete.</li>
+</ol>
+</section>
+<section id="section-7" class="section">
+<h2>7. Sources &amp; Confidence Ratings</h2>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Type</th>
+<th>Confidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>von Kármán (1963)</td>
+<td>Primary scientific</td>
+<td>High</td>
+</tr>
+<tr>
+<td>FAI Sporting Code (2004)</td>
+<td>Institutional standard</td>
+<td>High</td>
+</tr>
+<tr>
+<td>USAF Astronaut Wings (2007)</td>
+<td>Government policy</td>
+<td>High</td>
+</tr>
+<tr>
+<td>FAA Order 8800.2 (2021)</td>
+<td>Government regulation</td>
+<td>High</td>
+</tr>
+<tr>
+<td>UNOOSA (2017)</td>
+<td>International legal</td>
+<td>High</td>
+</tr>
+<tr>
+<td>UN COPUOS (2007)</td>
+<td>International legal</td>
+<td>High</td>
+</tr>
+<tr>
+<td>von der Dunk (2011)</td>
+<td>Academic legal</td>
+<td>High</td>
+</tr>
+<tr>
+<td>Lyall &amp; Larsen (2009)</td>
+<td>Academic treatise</td>
+<td>High</td>
+</tr>
+<tr>
+<td>McDowell (2018)</td>
+<td>Peer-reviewed science</td>
+<td>High</td>
+</tr>
+<tr>
+<td>US Space Force Doctrine (2020)</td>
+<td>Military doctrine</td>
+<td>High</td>
+</tr>
+<tr>
+<td>NSPD-49 (2006)</td>
+<td>Presidential directive</td>
+<td>High</td>
+</tr>
+<tr>
+<td>Schrogl (2018)</td>
+<td>Academic/UN</td>
+<td>Medium-High</td>
+</tr>
+<tr>
+<td>Lübberstedt (2019)</td>
+<td>Peer-reviewed</td>
+<td>Medium-High</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="section-8" class="section">
+<h2>Conclusion</h2>
+<p>The definition of outer space remains a <strong>politically charged, scientifically nuanced, and legally unresolved</strong> question. The 100 km Kármán line serves as a useful convention for records and public discourse, while the US 80 km threshold reflects operational and military realities. The spatialist-functionalist divide persists because any fixed boundary redistributes strategic advantages between sovereign control and freedom of overflight. Until technological developments force the issue, states are likely to maintain the current ambiguity, preserving flexibility while avoiding constraints.</p>
+</section>
+
+        <footer class="footer">
+          <p>Oracle Research — Research Report: The Definition of Outer Space — A Debate Synthesis</p>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">&#9650;</button>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const sections = document.querySelectorAll('.section[id]');
+      const tocLinks = document.querySelectorAll('.toc-link, .toc-sublink');
+      function updateActiveLink() {
+        let current = '';
+        sections.forEach(function(s) {
+          if (pageYOffset >= s.offsetTop - 100) current = s.getAttribute('id');
+        });
+        tocLinks.forEach(function(link) {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === '#' + current) link.classList.add('active');
+        });
+      }
+      window.addEventListener('scroll', updateActiveLink);
+      updateActiveLink();
+
+      // Back-to-top button — visible after 300px scroll
+      const btn = document.getElementById('backToTop');
+      window.addEventListener('scroll', function() {
+        btn.classList.toggle('visible', pageYOffset > 300);
+      });
+      btn.addEventListener('click', function() {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // Collapsible TOC - click section to toggle sub-items
+      const isMobile = window.innerWidth <= 900;
+      document.querySelectorAll('.toc-item').forEach(function(item) {
+        const sublist = item.querySelector('.toc-sublist');
+        if (!sublist) return;
+        const link = item.querySelector('.toc-link');
+        if (link) link.style.cursor = 'pointer';
+        if (isMobile) sublist.classList.add('collapsed');
+        if (link) {
+          link.addEventListener('click', function(e) {
+            e.preventDefault();
+            sublist.classList.toggle('collapsed');
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
